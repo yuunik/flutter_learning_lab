@@ -1,8 +1,8 @@
 import 'dart:convert';
 
 import 'package:flutter/services.dart';
-import 'package:food_playground/core/model/category_model.dart';
-import 'package:food_playground/core/model/meal_model.dart';
+import 'package:flutter_learning_lab/core/model/category_model.dart';
+import 'package:flutter_learning_lab/core/model/meal_model.dart';
 
 class JsonParseUtil {
   // 本地读取 category 文件数据

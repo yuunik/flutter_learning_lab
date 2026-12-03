@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
-import 'package:food_playground/core/model/category_model.dart';
-import 'package:food_playground/ui/pages/meal/meal_page.dart';
+import 'package:flutter_learning_lab/core/model/category_model.dart';
+import 'package:flutter_learning_lab/ui/pages/meal/meal_page.dart';
 
 class HomeContentItem extends StatelessWidget {
   final CategoryModel category;

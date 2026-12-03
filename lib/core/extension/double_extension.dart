@@ -1,4 +1,4 @@
-import 'package:food_playground/ui/shared/screen_fit.dart';
+import 'package:flutter_learning_lab/ui/shared/screen_fit.dart';
 /// double 单位适配扩展
 extension DoubleExtension on double {
   // px 适配

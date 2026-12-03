@@ -1,7 +1,8 @@
 import 'package:flutter/material.dart';
-import 'package:food_playground/core/router/app_router.dart';
-import 'package:food_playground/ui/shared/app_theme.dart';
-import 'package:food_playground/ui/shared/screen_fit.dart';
+import 'package:flutter_learning_lab/core/router/app_router.dart';
+import 'package:flutter_learning_lab/ui/pages/learning_center/learning_center_page.dart';
+import 'package:flutter_learning_lab/ui/shared/app_theme.dart';
+import 'package:flutter_learning_lab/ui/shared/screen_fit.dart';
 
 class App extends StatelessWidget {
   const App({super.key});
@@ -11,11 +12,11 @@ class App extends StatelessWidget {
     // 屏幕适配
     ScreenFit.initialize(context);
     return MaterialApp(
-      title: "Food Playground",
+      title: "Flutter Learning Lab",
       theme: AppTheme.normalTheme,
       darkTheme: AppTheme.darkTheme,
       routes: AppRouter.routes,
-      initialRoute: AppRouter.initialRoute,
+      initialRoute: LearningCenterPage.routeName,
 
       /// 当路由路径无法匹配时, 触发此回调, 即路由钩子函数,
       /// 可以在这里去对路由进行处理

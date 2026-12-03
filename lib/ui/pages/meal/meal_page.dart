@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:food_playground/core/model/category_model.dart';
+import 'package:flutter_learning_lab/core/model/category_model.dart';
 
 class MealPage extends StatelessWidget {
   static const routeName = "/mealList";

@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 
-import 'package:food_playground/core/utils/json_parse.dart';
-import 'package:food_playground/ui/pages/home/home_content.dart';
+import 'package:flutter_learning_lab/core/utils/json_parse.dart';
+import 'package:flutter_learning_lab/ui/pages/home/home_content.dart';
 
 class HomePage extends StatelessWidget {
   static const routeName = "/main";

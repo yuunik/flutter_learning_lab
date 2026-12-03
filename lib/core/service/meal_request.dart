@@ -1,5 +1,5 @@
-import 'package:food_playground/core/model/meal_model.dart';
-import 'package:food_playground/core/service/http_request.dart';
+import 'package:flutter_learning_lab/core/model/meal_model.dart';
+import 'package:flutter_learning_lab/core/service/http_request.dart';
 
 class MealRequest {
   Future<List<MealModel>> getMealList() async {

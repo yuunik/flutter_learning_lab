@@ -1,4 +1,4 @@
-import 'package:food_playground/ui/shared/screen_fit.dart';
+import 'package:flutter_learning_lab/ui/shared/screen_fit.dart';
 
 /// int 单位适配扩展
 extension IntExtension on int {

@@ -1,11 +1,11 @@
 {
-    "name": "food_playground",
-    "short_name": "food_playground",
+    "name": "Flutter Learning Lab",
+    "short_name": "Learning Lab",
     "start_url": ".",
     "display": "standalone",
     "background_color": "#0175C2",
     "theme_color": "#0175C2",
-    "description": "A recipe app where you can learn various cuisines.",
+    "description": "A Flutter learning playground: Dart & Flutter modules, practice apps and demos.",
     "orientation": "portrait-primary",
     "prefer_related_applications": false,
     "icons": [

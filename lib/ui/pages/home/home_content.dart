@@ -1,9 +1,9 @@
 import 'package:flutter/material.dart';
-import 'package:food_playground/ui/pages/home/home_content_item.dart';
+import 'package:flutter_learning_lab/ui/pages/home/home_content_item.dart';
 import 'package:tdesign_flutter/tdesign_flutter.dart';
 
-import 'package:food_playground/core/model/category_model.dart';
-import 'package:food_playground/core/utils/json_parse.dart';
+import 'package:flutter_learning_lab/core/model/category_model.dart';
+import 'package:flutter_learning_lab/core/utils/json_parse.dart';
 
 class HomeContent extends StatefulWidget {
   const HomeContent({super.key});

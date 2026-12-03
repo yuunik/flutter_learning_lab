@@ -1,222 +1,132 @@
-# Food Playground
+# Flutter Learning Lab
 
-一个用于学习 Dart 和 Flutter 开发的综合性项目，包含了从基础语法到实战应用的完整学习路径。
+一个工程化组织的 Flutter 学习项目：App 启动即进入「学习中心」首页，按 **Dart 基础 / Flutter 组件 / 实战项目 / Playground** 四个分组列出全部学习模块入口，每个示例都可以在 App 内直接点入演示，不再需要逐文件运行。
 
-## 项目简介
+## 快速开始
 
-Food Playground 是一个全栈 Flutter 学习项目，旨在通过系统化的示例和实践项目帮助开发者掌握 Dart 语言和 Flutter 框架。项目不仅包含了丰富的客户端学习模块，还提供了 Node.js 后端服务，实现完整的前后端交互学习体验。
+```bash
+flutter pub get
+flutter run          # 启动后进入「学习中心」首页
+flutter test         # 学习中心冒烟测试
+flutter analyze      # 0 error / 0 warning
+```
 
-## 技术栈
+可选：启动 Node.js 后端服务（美食 App 的真实数据源）：
 
-### 前端 (Flutter)
-- **Flutter SDK**: ^3.8.1
-- **Dart**: ^3.8.1
-- **状态管理**: Provider, InheritedWidget
-- **网络请求**: Dio
-- **UI 组件库**: TDesign Flutter
-- **地图功能**: Map Launcher
-
-### 后端 (Node.js)
-- **Node.js**: Express 框架
-- **数据存储**: JSON 文件
-- **API 服务**: RESTful API
+```bash
+node server.js       # http://localhost:1997
+```
 
 ## 项目结构
 
 ```
 lib/
-├── dart_learner/          # Dart 语言学习模块
-│   ├── 01_Dart的基础语法_P2/
-│   ├── 02_Dart的函数使用_P2/
-│   ├── 03_Dart特殊运算符_P2/
-│   ├── 04_Dart的面向对象_P2_P3/
-│   ├── 05_Dart中库的使用_P3/
-│   └── 06_Dart中异步操作_P12/
-│
-├── flutter_learner/       # Flutter 框架学习模块
-│   ├── _01_hello_flutter_P4/
-│   ├── _02_stateless_stateful_widget_P5/
-│   ├── _03_basic_widgets_P6/
-│   ├── _04_layout_widgets_P8_P10/
-│   ├── _05_scroll_widgets_P11/
-│   ├── _06_source_P15/
-│   ├── _07_state_P16/
-│   ├── _08_event_P17/
-│   ├── _09_router_P17/
-│   ├── _10_animation_P18/
-│   └── _practice_douban_demo_P13_P14/
-│
-├── flutter_test/          # Flutter 测试组件
-├── core/                  # 核心功能模块
-│   ├── extension/         # 扩展方法
-│   ├── model/            # 数据模型
-│   ├── router/           # 路由管理
-│   ├── service/          # 服务层
-│   └── utils/            # 工具类
-│
-├── ui/                    # UI 层
-│   ├── pages/            # 页面
-│   └── shared/           # 共享组件
-│
-├── app.dart              # 应用入口配置
-└── main.dart             # 主入口文件
-
-assets/                    # 资源文件
-├── images/               # 图片资源
-└── json/                 # JSON 数据文件
-    ├── category.json     # 分类数据
-    └── meal.json         # 餐品数据
-
-server.js                 # Node.js 后端服务
-package.json              # Node.js 项目配置
+├── main.dart                        # 应用入口: runApp(const App())
+├── app.dart                         # MaterialApp + AppTheme + AppRouter
+├── core/
+│   ├── learner/                     # 学习框架共享层
+│   │   ├── demo_item.dart           # DemoItem 模型（标题/说明/构建器/集数）
+│   │   ├── demo_list_page.dart      # 模块入口页通用脚手架
+│   │   └── console_runner.dart      # Zone 拦截 print，捕获控制台输出
+│   ├── router/app_router.dart       # 命名路由表 + 带参路由
+│   ├── extension/ model/ service/ utils/   # 美食 App 支撑层
+├── ui/
+│   ├── pages/
+│   │   ├── learning_center/         # 学习中心首页（模块注册表 module_registry）
+│   │   └── main/ home/ meal/ favorite/    # 美食 App（实战入口）
+│   └── shared/                      # app_theme / screen_fit
+├── dart_learner/                    # Dart 学习模块（6 个）
+│   ├── 01_dart_basic_syntax/        # 每模块: entry_page.dart + 示例文件
+│   ├── 02_dart_functions/
+│   ├── 03_dart_operators/
+│   ├── 04_dart_oop/
+│   ├── 05_dart_libraries/           # 含 utils/ 自定义库
+│   ├── 06_dart_async/               # 含 service/ Dio 封装
+│   └── shared/dart_console_page.dart    # 示例输出展示页（配合 ConsoleRunner）
+├── flutter_learner/                 # Flutter 学习模块（11 个）
+│   ├── 01_hello_flutter/            # 每模块: entry_page.dart + pages/
+│   ├── 02_widget_basics/
+│   ├── 03_basic_widgets/
+│   ├── 04_layout_widgets/
+│   ├── 05_scroll_widgets/
+│   ├── 06_widget_keys/
+│   ├── 07_state_management/         # model/ view_model/ pages/
+│   ├── 08_event_handling/           # util/global_event_bus.dart
+│   ├── 09_router_navigation/        # page/ router/（命名路由子 App）
+│   ├── 10_animation/                # 13 个动画示例 + pages/
+│   └── 11_douban_demo/              # 豆瓣仿写实战（完整小工程）
+├── playground/                      # 游乐场
+│   ├── memory_leak_demo/            # 内存泄漏练习场（配合 DevTools Memory）
+│   └── pull_to_refresh_demo/        # 自定义下拉刷新
+└── (美食 App 数据) assets/images/ assets/json/
 ```
 
-## 学习模块
+## 学习模块总览
 
-### Dart 基础学习
+App 内的导航路径：**学习中心首页 → 模块入口页（entry_page）→ 具体示例**。所有模块入口同时注册在命名路由表中（见 `core/router/app_router.dart`）。
 
-1. **基础语法** - 变量、数据类型、控制流程
-2. **函数使用** - 函数定义、参数传递、闭包
-3. **特殊运算符** - 级联、条件、空安全运算符
-4. **面向对象** - 类、继承、接口、混入
-5. **库的使用** - 导入、导出、包管理
-6. **异步操作** - Future、async/await、Stream
+### Dart 基础（示例经 ConsoleRunner 包装为输出展示页）
 
-### Flutter 组件学习
+| 模块 | 目录 | 内容 | 集数 |
+|---|---|---|---|
+| Dart 基础语法 | `dart_learner/01_dart_basic_syntax` | 变量 / 布尔判断 / 字符串 / 集合 | P2 |
+| Dart 函数使用 | `dart_learner/02_dart_functions` | 参数传递 / 匿名函数 / 一等公民 / typedef | P2 |
+| Dart 特殊运算符 | `dart_learner/03_dart_operators` | 赋值 / 级联 / for 循环 | P2 |
+| Dart 面向对象 | `dart_learner/04_dart_oop` | 构造函数 / 继承 / 接口 / mixin / 枚举 | P2-P3 |
+| Dart 库的使用 | `dart_learner/05_dart_libraries` | 系统库 / 自定义库(show/hide/export) / 第三方库(dio) | P3 |
+| Dart 异步操作 | `dart_learner/06_dart_async` | Future / async-await / Isolate / compute / Dio 封装 | P12 |
 
-1. **Hello Flutter** - Flutter 应用基础结构
-2. **Widget 基础** - StatelessWidget 和 StatefulWidget
-3. **基础组件** - Text、Image、Button 等常用组件
-4. **布局组件** - Row、Column、Stack、Flex 等布局方式
-5. **滚动组件** - ListView、GridView、CustomScrollView
-6. **源码分析** - Flutter 框架源码解读
-7. **状态管理** - InheritedWidget、Provider 状态管理
-8. **事件处理** - 手势识别、事件响应机制
-9. **路由导航** - Navigator、路由管理、页面跳转
-10. **动画系统** - 动画基础、动画控制器、过渡动画
+> dart_learner 的每个示例文件保留了原始 `main()`，因此依然支持 `dart run lib/dart_learner/01_dart_basic_syntax/hello_dart.dart` 单独运行；在 App 内则由包装页调用示例并通过 `ConsoleRunner` 捕获 print 输出展示。
+
+### Flutter 组件（全部示例已页面化，App 内直接点入）
+
+| 模块 | 目录 | 内容 | 集数 |
+|---|---|---|---|
+| Hello Flutter | `flutter_learner/01_hello_flutter` | runApp / MaterialApp / Widget 入门 | P4 |
+| Widget 基础 | `flutter_learner/02_widget_basics` | StatelessWidget 与 StatefulWidget | P5 |
+| 基础 Widget | `flutter_learner/03_basic_widgets` | 生命周期 / 文本 / 按钮 / 图片 | P6 |
+| 布局 Widget | `flutter_learner/04_layout_widgets` | TextField / 单子布局 / Stack / Flex | P8-P10 |
+| 滚动 Widget | `flutter_learner/05_scroll_widgets` | ListView / GridView / Sliver / 滚动监听 | P11 |
+| Key 与源码分析 | `flutter_learner/06_widget_keys` | ValueKey / GlobalKey 与 Element 复用 | P15 |
+| 状态管理 | `flutter_learner/07_state_management` | InheritedWidget / Provider(MultiProvider) | P16 |
+| 事件处理 | `flutter_learner/08_event_handling` | 手势事件 / EventBus 发布订阅 | P17 |
+| 路由导航 | `flutter_learner/09_router_navigation` | 普通路由 / 命名路由 / 参数传递 | P17 |
+| 动画系统 | `flutter_learner/10_animation` | Controller / Animated / 交织动画 / Hero | P18 |
 
 ### 实战项目
 
-- **豆瓣 Demo** - 仿豆瓣应用的实践项目，包含电影列表、详情页等功能
+| 项目 | 目录 | 说明 |
+|---|---|---|
+| 美食 App | `ui/pages/` + `core/` | 本 App 原型：底部 Tab / 分类列表 / 美食详情，数据来自 `server.js` |
+| 豆瓣仿写 | `flutter_learner/11_douban_demo` | 完整小工程：core(apis/services/util) + ui/pages + widgets，JSON 生成物位于 `generated/` | P13-P14 |
 
-### 后端服务
+### Playground
 
-- **Express API 服务** - 提供分类和餐品数据的 RESTful API
-- **数据接口**:
-  - `GET /api/getCategoryList` - 获取分类列表
-  - `GET /api/getMealList` - 获取餐品列表
+| 项目 | 目录 | 说明 |
+|---|---|---|
+| 内存泄漏练习场 | `playground/memory_leak_demo` | 静态引用泄漏演示，配合 DevTools Memory 快照对比 |
+| 自定义下拉刷新 | `playground/pull_to_refresh_demo` | OverscrollNotification + Transform.translate + 回弹动画 |
 
-## 快速开始
+## 架构说明
 
-### 环境要求
-
-#### Flutter 开发环境
-- Flutter SDK 3.8.1 或更高版本
-- Dart SDK 3.8.1 或更高版本
-- Android Studio / VS Code / IntelliJ IDEA
-
-#### Node.js 开发环境 (可选)
-- Node.js 14.0 或更高版本
-- npm 或 yarn 包管理器
-
-### 安装依赖
-
-#### Flutter 项目
-```bash
-flutter pub get
-```
-
-#### Node.js 后端服务 (可选)
-```bash
-npm install express
-```
-
-### 运行项目
-
-#### 启动 Flutter 应用
-```bash
-flutter run
-```
-
-#### 启动后端服务 (可选)
-```bash
-node server.js
-```
-服务将在 http://localhost:1997 启动
-
-### 构建应用
-
-```bash
-# Android
-flutter build apk
-
-# iOS
-flutter build ios
-
-# Web
-flutter build web
-```
-
-## 主要功能
-
-- 📚 系统化的 Dart 语言学习示例
-- 🎨 丰富的 Flutter 组件演示
-- 🔄 多种状态管理实践（InheritedWidget、Provider）
-- 🌐 网络请求和数据处理
-- 🎭 动画效果实现
-- 🧭 路由导航和页面管理
-- 👆 手势识别和事件处理
-- 📱 完整的实战项目案例
-- 🔧 Node.js 后端 API 服务
-- 🗂️ 跨平台支持（Android、iOS、Web、Desktop）
-
-## 开发指南
-
-### 代码规范
-
-项目使用 `flutter_lints` 进行代码规范检查，确保代码质量和一致性。
-
-### 资源管理
-
-- 图片资源：`assets/images/`
-- JSON 数据：`assets/json/`
-  - `category.json` - 分类数据
-  - `meal.json` - 餐品数据
-
-### API 接口
-
-后端服务提供以下接口：
-
-- **获取分类列表**
-  ```
-  GET http://localhost:1997/api/getCategoryList
-  ```
-
-- **获取餐品列表**
-  ```
-  GET http://localhost:1997/api/getMealList
-  ```
+- **学习框架共享层**（`core/learner/`）：`DemoItem` 描述示例、`DemoListPage` 提供统一的模块入口页脚手架、`ConsoleRunner` 基于 `ZoneSpecification` 拦截 print 捕获控制台输出——所有 17 个学习模块共用同一套导航与展示约定。
+- **Dart 示例包装机制**：包装页调用示例函数（保留 `main()` 签名，传入空参数），`ConsoleRunner.run`（同步）/ `ConsoleRunner.runAsync`（含 await 或 fire-and-forget 回调的示例）在自定义 Zone 中执行并按行收集输出，页面以等宽字体展示，支持重新运行。注意：子 Isolate 中的 print 直达真实控制台，无法被 Zone 捕获。
+- **路由设计**：学习中心与各模块入口页使用命名路由静态注册；示例级页面由入口页通过 `Navigator.push` 直构进入（无需命名路由）；美食 App 的 `MealPage` 带参路由逻辑保持不变。
+- **状态管理**：美食 App 使用 Provider / InheritedWidget；学习模块 07 内含 Provider 的完整演示。
 
 ## 学习建议
 
-1. **基础学习路径**：按照模块顺序学习，先掌握 Dart 基础再学习 Flutter
-2. **实践为主**：每个示例都包含详细注释，建议仔细阅读并动手实践
-3. **参数调试**：修改示例中的参数，观察不同效果加深理解
-4. **状态管理**：重点学习不同的状态管理方案，理解其适用场景
-5. **全栈体验**：启动后端服务，体验完整的前后端交互开发
-6. **实战项目**：完成基础学习后，深入研究豆瓣 Demo 项目
+1. **基础学习路径**：按学习中心分组顺序学习，先掌握 Dart 基础再学习 Flutter
+2. **实践为主**：每个示例都包含详细注释，建议仔细阅读并动手修改参数
+3. **观察控制台**：Dart 示例的输出同时展示在页面与 IDE 控制台（ConsoleRunner 透传）
+4. **实战项目**：完成基础学习后，深入研究豆瓣 Demo 与美食 App 的工程化组织
+5. **DevTools**：Playground 的内存泄漏练习场需配合 DevTools Memory 使用
 
-## 相关资源
+## API 接口（后端可选）
 
-- [Flutter 官方文档](https://docs.flutter.dev/)
-- [Dart 语言指南](https://dart.dev/guides)
-- [Flutter 中文网](https://flutter.cn/)
-- [Pub.dev 包管理](https://pub.dev/)
+- `GET http://localhost:1997/api/getCategoryList` - 获取分类列表
+- `GET http://localhost:1997/api/getMealList` - 获取餐品列表
 
 ## 许可证
 
 本项目仅用于学习目的，不用于商业发布。
-
-## 贡献
-
-欢迎提交 Issue 和 Pull Request 来改进这个学习项目。

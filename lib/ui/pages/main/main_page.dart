@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 
-import 'package:food_playground/ui/pages/main/initialize_items.dart';
-import 'package:food_playground/ui/shared/app_theme.dart';
+import 'package:flutter_learning_lab/ui/pages/main/initialize_items.dart';
+import 'package:flutter_learning_lab/ui/shared/app_theme.dart';
 
 class MainPage extends StatefulWidget {
   static const String routeName = "/";

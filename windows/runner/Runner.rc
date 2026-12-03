@@ -90,12 +90,12 @@ BEGIN
         BLOCK "040904e4"
         BEGIN
             VALUE "CompanyName", "com.yuunik.food" "\0"
-            VALUE "FileDescription", "food_playground" "\0"
+            VALUE "FileDescription", "Flutter Learning Lab" "\0"
             VALUE "FileVersion", VERSION_AS_STRING "\0"
-            VALUE "InternalName", "food_playground" "\0"
+            VALUE "InternalName", "flutter_learning_lab" "\0"
             VALUE "LegalCopyright", "Copyright (C) 2025 com.yuunik.food. All rights reserved." "\0"
-            VALUE "OriginalFilename", "food_playground.exe" "\0"
-            VALUE "ProductName", "food_playground" "\0"
+            VALUE "OriginalFilename", "flutter_learning_lab.exe" "\0"
+            VALUE "ProductName", "Flutter Learning Lab" "\0"
             VALUE "ProductVersion", VERSION_AS_STRING "\0"
         END
     END

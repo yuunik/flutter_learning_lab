@@ -1,6 +1,6 @@
 import 'package:dio/dio.dart';
 
-import 'package:food_playground/core/service/http_config.dart';
+import 'package:flutter_learning_lab/core/service/http_config.dart';
 
 class HttpRequest {
   static final BaseOptions _options = BaseOptions(

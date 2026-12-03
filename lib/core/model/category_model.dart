@@ -35,7 +35,7 @@ class CategoryModel {
     return {
       'id': id,
       'title': title,
-      'color': color.value.toRadixString(16).substring(2).toUpperCase(),
+      'color': color.toARGB32().toRadixString(16).substring(2).toUpperCase(),
     };
   }
 
